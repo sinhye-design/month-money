@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>월간 가계부</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>월간 가계부</h1>
+      <p class="subtitle">수입과 지출을 한눈에 관리하세요</p>
+    </header>
+
+    <!-- 요약 카드 -->
+    <section class="summary">
+      <div class="card income-card">
+        <span class="card-label">총 수입</span>
+        <span class="card-amount" id="total-income">₩0</span>
+      </div>
+      <div class="card expense-card">
+        <span class="card-label">총 지출</span>
+        <span class="card-amount" id="total-expense">₩0</span>
+      </div>
+      <div class="card balance-card">
+        <span class="card-label">잔액</span>
+        <span class="card-amount" id="balance">₩0</span>
+      </div>
+    </section>
+
+    <!-- 입력 폼 -->
+    <section class="form-section">
+      <h2>내역 추가</h2>
+      <form id="transaction-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="date">날짜</label>
+            <input type="date" id="date" required />
+          </div>
+          <div class="form-group">
+            <label for="type">구분</label>
+            <select id="type">
+              <option value="expense">지출</option>
+              <option value="income">수입</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="description">
+              항목
+              <span id="ai-badge" class="ai-badge hidden">✨ AI 추천</span>
+            </label>
+            <input type="text" id="description" placeholder="예: 점심 식사" required autocomplete="off" />
+            <span id="ai-status" class="ai-status"></span>
+          </div>
+          <div class="form-group">
+            <label for="category">카테고리</label>
+            <select id="category">
+              <optgroup label="지출">
+                <option value="식비">식비</option>
+                <option value="교통">교통</option>
+                <option value="쇼핑">쇼핑</option>
+                <option value="문화/여가">문화/여가</option>
+                <option value="의료/건강">의료/건강</option>
+                <option value="주거">주거</option>
+                <option value="통신">통신</option>
+                <option value="교육">교육</option>
+                <option value="기타 지출">기타 지출</option>
+              </optgroup>
+              <optgroup label="수입">
+                <option value="급여">급여</option>
+                <option value="부업">부업</option>
+                <option value="투자">투자</option>
+                <option value="기타 수입">기타 수입</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="amount">금액 (원)</label>
+            <input type="number" id="amount" placeholder="0" min="0" required />
+          </div>
+          <div class="form-group form-btn-group">
+            <button type="submit" class="btn-add">추가하기</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- AI 소비 분석 패널 -->
+    <section class="ai-panel" id="ai-panel" hidden>
+      <div class="ai-panel-header">
+        <span class="ai-panel-title">✨ AI 소비 분석</span>
+        <button id="ai-panel-close" class="ai-panel-close" aria-label="닫기">✕</button>
+      </div>
+      <div class="ai-panel-body" id="ai-panel-body">
+        <div class="ai-loading" id="ai-loading">
+          <div class="ai-spinner"></div>
+          <span>AI가 지출 패턴을 분석 중입니다…</span>
+        </div>
+        <div id="ai-result" class="ai-result hidden"></div>
+      </div>
+    </section>
+
+    <!-- 필터 & 검색 -->
+    <section class="filter-section">
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">전체</button>
+        <button class="filter-btn" data-filter="income">수입</button>
+        <button class="filter-btn" data-filter="expense">지출</button>
+      </div>
+      <div class="search-group">
+        <input type="text" id="search" placeholder="항목 검색..." />
+        <button id="btn-analyze" class="btn-analyze">✨ AI 분석</button>
+        <button id="clear-all" class="btn-clear-all">전체 삭제</button>
+      </div>
+    </section>
+
+    <!-- 거래 내역 목록 -->
+    <section class="list-section">
+      <div id="transaction-list">
+        <div class="empty-state" id="empty-state">
+          <p>아직 등록된 내역이 없습니다.</p>
+          <p>위 폼에서 수입 또는 지출을 추가해보세요!</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 삭제 확인 모달 -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <p>이 항목을 삭제하시겠습니까?</p>
+      <div class="modal-buttons">
+        <button id="modal-cancel" class="btn-modal-cancel">취소</button>
+        <button id="modal-confirm" class="btn-modal-confirm">삭제</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
